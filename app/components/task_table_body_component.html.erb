@@ -1,0 +1,41 @@
+<tbody id="tasks-table-body" data-task-sync-target="tableBody">
+  <% @tasks.each do |task| %>
+    <tr class="border-b bg-white hover:bg-gray-50">
+      <!-- title -->
+      <td class="px-6 py-4 font-medium text-gray-900">
+        <%= task.title %>
+      </td>
+
+      <!-- completed -->
+      <td class="px-6 py-4 text-center">
+        <% if task.completed %>
+          <span class="inline-flex items-center rounded bg-green-100 px-2 py-1 text-xs font-medium text-green-700">
+            <%= heroicon "check-circle", variant: :outline, class: "mr-1 h-4 w-4" %>
+            Sim
+          </span>
+        <% else %>
+          <span class="inline-flex items-center rounded bg-gray-100 px-2 py-1 text-xs font-medium text-gray-600">
+            <%= heroicon "minus-circle", variant: :outline, class: "mr-1 h-4 w-4" %>
+            Não
+          </span>
+        <% end %>
+      </td>
+
+      <!-- external_user_name -->
+      <td class="px-6 py-4">
+        <%= task.external_user_name.presence || "-" %>
+      </td>
+
+      <!-- external_company -->
+      <td class="px-6 py-4">
+        <%= task.external_company.presence || "-" %>
+      </td>
+
+      <!-- external_city -->
+      <td class="px-6 py-4">
+        <%= task.external_city.presence || "-" %>
+      </td>
+
+    </tr>
+  <% end %>
+</tbody>

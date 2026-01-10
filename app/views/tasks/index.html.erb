@@ -1,0 +1,39 @@
+<div
+  class="mx-auto max-w-7xl px-4 py-6"
+  data-controller="task-sync"
+>
+  <div class="mb-6 flex items-center justify-between">
+    <h1 class="text-2xl font-semibold text-gray-900">
+      Tasks
+    </h1>
+
+    <button
+      type="button"
+      data-action="task-sync#sync"
+      class="inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+    >
+      <%= heroicon "arrow-path", variant: :outline, class: "mr-2 h-4 w-4" %>
+      Sincronizar usuário
+    </button>
+  </div>
+
+
+
+  <div class="relative overflow-x-auto rounded-lg shadow">
+    <table class="w-full text-sm text-gray-600">
+  <thead class="bg-gray-100 text-xs uppercase text-gray-700">
+    <tr>
+      <th class="px-6 py-3 text-left">Título</th>
+      <th class="px-6 py-3 text-center">Concluída</th>
+      <th class="px-6 py-3 text-left">Usuário</th>
+      <th class="px-6 py-3 text-left">Empresa</th>
+      <th class="px-6 py-3 text-left">Cidade</th>
+    </tr>
+  </thead>
+
+    <%= render TaskTableBodyComponent.new(tasks: @tasks) %>
+    </table>
+  </div>
+
+
+</div>

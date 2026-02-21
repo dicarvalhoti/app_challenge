@@ -68,7 +68,7 @@ group :test do
 end
 
 #Tailwind
-gem "tailwindcss-ruby", "~> 4.1"
+gem "tailwindcss-ruby", "~> 4.2"
 gem "tailwindcss-rails", "~> 4.4"
 
 
